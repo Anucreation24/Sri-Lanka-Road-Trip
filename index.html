@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Thennakoon Sri Lanka Road Trip - Drive • Explore • Discover</title>
+    <meta name="description" content="Experience the scenic beauty of Sri Lanka in this mobile-first arcade driving road trip game by Thennakoon Tours (Pvt) Ltd. Drive from Colombo to Kandy!" />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TT Road Trip" />
+    
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/ui.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Landscape hint -->
+      <div class="landscape-hint">
+        <span>🔄</span> Rotate device to Portrait for the optimal driving view!
+      </div>
+
+      <!-- Game Container -->
+      <div id="game-container">
+        <!-- Floating PWA Install Button -->
+        <div id="pwa-install-banner" class="pwa-install-banner">
+          <button id="pwa-install-btn" class="pwa-install-btn">
+            <span>📲</span> Install Game
+          </button>
+        </div>
+      </div>
+
+      <!-- UI Overlay Layer for Modals -->
+      <div class="ui-overlay">
+        <!-- Tutorial Modal -->
+        <div id="tutorial-modal" class="modal-backdrop">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div class="modal-title">
+                <span>🇱🇰</span> HOW TO PLAY
+              </div>
+              <button class="modal-close-btn" id="close-tutorial-btn">&times;</button>
+            </div>
+            
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">
+              Drive your Thennakoon Tours vehicle through the scenic 120 KM Colombo &rarr; Kandy highway!
+            </p>
+
+            <div class="tutorial-grid">
+              <div class="tutorial-card">
+                <span class="tutorial-icon">🕹️</span>
+                <span class="tutorial-title">Steer & Brake</span>
+                <span class="tutorial-desc">Use Left/Right touch buttons or A/D keys. Down arrow or Brake button slows down.</span>
+              </div>
+              <div class="tutorial-card">
+                <span class="tutorial-icon">🪙</span>
+                <span class="tutorial-title">Collect Coins</span>
+                <span class="tutorial-desc">Pick up gold coins along the road to unlock 5 luxury Thennakoon vehicles.</span>
+              </div>
+              <div class="tutorial-card">
+                <span class="tutorial-icon">⛽</span>
+                <span class="tutorial-title">Refuel Tank</span>
+                <span class="tutorial-desc">Keep an eye on your fuel gauge. Grab fuel cans before running completely dry!</span>
+              </div>
+              <div class="tutorial-card">
+                <span class="tutorial-icon">❤️</span>
+                <span class="tutorial-title">Avoid Crashes</span>
+                <span class="tutorial-desc">You have 3 lives. Watch out for Sri Lankan Tuk-tuks, buses, and road cones!</span>
+              </div>
+            </div>
+
+            <button id="start-trip-btn" class="btn-primary" style="margin-top: 8px;">
+              <span>🚀</span> START TRIP
+            </button>
+          </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal-backdrop">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div class="modal-title">
+                <span>⚙️</span> GAME SETTINGS
+              </div>
+              <button class="modal-close-btn" id="close-settings-btn">&times;</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Sound Effects</div>
+                <div class="setting-sublabel">Engine, coins, fuel pickup & crashes</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-sfx" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Haptic Vibration</div>
+                <div class="setting-sublabel">Phone vibration on collisions</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-vibration" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Graphics Quality</div>
+                <div class="setting-sublabel">Visual fidelity & particles</div>
+              </div>
+              <select id="setting-graphics" style="background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 8px;">
+                <option value="auto" selected>Auto</option>
+                <option value="high">High (60 FPS)</option>
+                <option value="low">Low (Battery Saver)</option>
+              </select>
+            </div>
+
+            <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px;">
+              <button id="reset-progress-btn" class="btn-danger">
+                <span>🗑️</span> RESET ALL PROGRESS
+              </button>
+              <button id="save-settings-btn" class="btn-primary">
+                <span>✓</span> SAVE & CLOSE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset Confirmation Modal -->
+        <div id="reset-confirm-modal" class="modal-backdrop">
+          <div class="modal-card" style="border-color: rgba(231, 76, 60, 0.5);">
+            <div class="modal-header">
+              <div class="modal-title" style="color: #ff7675;">
+                <span>⚠️</span> RESET CONFIRMATION
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+              Are you sure? This will remove all coins, high scores, unlocked vehicles, and trip records saved on this device.
+            </p>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <button id="confirm-reset-cancel-btn" class="btn-secondary" style="flex: 1;">
+                CANCEL
+              </button>
+              <button id="confirm-reset-ok-btn" class="btn-danger" style="flex: 1; background: #e74c3c; color: white;">
+                YES, RESET
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast Alert Notification -->
+        <div id="toast-alert" class="toast-alert">
+          <span id="toast-icon">ℹ️</span>
+          <span id="toast-text">Message</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

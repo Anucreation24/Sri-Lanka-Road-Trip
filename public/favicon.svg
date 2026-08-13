@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="100%" stop-color="#132a48" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1c40f" />
+      <stop offset="100%" stop-color="#e67e22" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <rect width="512" height="512" rx="128" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="230" stroke="url(#gold)" stroke-width="8" fill="none" opacity="0.4" />
+  
+  <!-- Stylized Road & Palm Silhouette -->
+  <path d="M190 440 L240 220 L272 220 L322 440 Z" fill="#334155" />
+  <line x1="256" y1="230" x2="256" y2="430" stroke="#f1c40f" stroke-width="8" stroke-dasharray="24 16" />
+  
+  <!-- Car Silhouette Top Down -->
+  <rect x="236" y="320" width="40" height="74" rx="10" fill="#00b894" />
+  <rect x="240" y="336" width="32" height="34" rx="6" fill="#0a192f" />
+  <circle cx="242" cy="326" r="3" fill="#f1c40f" />
+  <circle cx="270" cy="326" r="3" fill="#f1c40f" />
+
+  <!-- Tropical Sun & Mountains -->
+  <circle cx="256" cy="170" r="50" fill="url(#gold)" />
+  <path d="M100 300 L180 190 L260 300 Z" fill="#1e3a8a" opacity="0.7" />
+  <path d="M220 300 L310 170 L400 300 Z" fill="#1e293b" opacity="0.9" />
+
+  <!-- TT Badge -->
+  <text x="256" y="105" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#f1c40f" text-anchor="middle" letter-spacing="4">THENNAKOON</text>
+  <text x="256" y="132" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#00b894" text-anchor="middle" letter-spacing="2">SRI LANKA TOURS</text>
+</svg>
